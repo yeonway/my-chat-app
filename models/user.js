@@ -1,0 +1,16 @@
+
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
+
+// 사용자 모델 정의
+const UserSchema = new mongoose.Schema({
+  username: { type: String, required: true },
+  password: { type: String, required: true },
+});
+
+UserSchema.pre('save', async function(next) {
+  if (!this.isModified('password')) return next();
+  this.password = await bcrypt.hash(this.password, 10);
+});
+
+module.exports = mongoose.model('User', UserSchema);

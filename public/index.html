@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>채팅 앱</title>
+  <link rel="stylesheet" href="/styles.css?v=1.0">
+</head>
+<body>
+  <h1>채팅 앱</h1>
+  
+  <!-- 로그인 폼 -->
+  <div id="login">
+    <h2>로그인</h2>
+    <form id="login-form">
+      <input type="email" id="login-email" placeholder="이메일" required />
+      <input type="password" id="login-password" placeholder="비밀번호" required />
+      <button type="submit">로그인</button>
+    </form>
+  </div>
+
+  <!-- 회원가입 폼 -->
+  <div id="signup">
+    <h2>회원가입</h2>
+    <form id="signup-form">
+      <input type="email" id="signup-email" placeholder="이메일" required />
+      <input type="password" id="signup-password" placeholder="비밀번호" required />
+      <button type="submit">회원가입</button>
+    </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
